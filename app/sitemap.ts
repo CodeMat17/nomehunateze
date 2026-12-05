@@ -1,24 +1,42 @@
 import type { MetadataRoute } from "next"
-import { SITE_URL, villages } from "@/lib/site"
-import { getPublishedPosts } from "@/lib/posts"
+import { getSitemapData } from "@/lib/cms"
+import { SITE_URL } from "@/lib/site"
+
+export const revalidate = 3600
+
+const PAGES: { path: string; key: string; priority: number }[] = [
+  { path: "", key: "home", priority: 1 },
+  { path: "/villages", key: "villages", priority: 0.95 },
+  { path: "/our-story", key: "our-story", priority: 0.85 },
+  { path: "/our-land", key: "our-land", priority: 0.8 },
+  { path: "/our-culture", key: "our-culture", priority: 0.8 },
+  { path: "/blog", key: "blog", priority: 0.8 },
+  { path: "/credits", key: "credits", priority: 0.2 },
+]
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const pages = ["", "/villages", "/our-story", "/our-land", "/our-culture", "/blog"]
-  const posts = await getPublishedPosts()
+  const data = await getSitemapData()
+  const latestPost = Math.max(0, ...data.posts.map((p) => p.updatedAt))
   return [
-    ...pages.map((p) => ({
-      url: `${SITE_URL}${p}`,
-      changeFrequency: "monthly" as const,
-      priority: p === "" ? 1 : p === "/villages" ? 0.95 : 0.8,
-    })),
-    ...villages.map((v) => ({
+    ...PAGES.map((p) => {
+      const updated = data.pages.find((x) => x.key === p.key)?.updatedAt
+      const last = p.key === "blog" ? Math.max(updated ?? 0, latestPost) : updated
+      return {
+        url: `${SITE_URL}${p.path}`,
+        ...(last ? { lastModified: new Date(last) } : {}),
+        changeFrequency: "monthly" as const,
+        priority: p.priority,
+      }
+    }),
+    ...data.villages.map((v) => ({
       url: `${SITE_URL}/villages/${v.slug}`,
+      lastModified: new Date(v.updatedAt),
       changeFrequency: "monthly" as const,
       priority: 0.9,
     })),
-    ...posts.map((p) => ({
+    ...data.posts.map((p) => ({
       url: `${SITE_URL}/blog/${p.slug}`,
-      lastModified: p.updated_at,
+      lastModified: new Date(p.updatedAt),
       changeFrequency: "yearly" as const,
       priority: 0.6,
     })),

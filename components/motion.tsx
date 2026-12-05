@@ -1,69 +1,37 @@
-"use client"
+import { cn } from "@/lib/utils"
 
-import { m, useScroll, useSpring } from "framer-motion"
-
-const ease = [0.22, 1, 0.36, 1] as const
-
+/*
+  Entrance motion done entirely in CSS (scroll-driven animations, see
+  globals.css). Nothing here ships JavaScript, and reduced-motion users and
+  older browsers simply see the content.
+*/
 export function Reveal({
   children,
-  delay = 0,
-  y = 28,
   className,
+  as: Tag = "div",
 }: {
   children: React.ReactNode
-  delay?: number
-  y?: number
   className?: string
+  /** Kept for call-site compatibility; staggering comes from scroll position. */
+  delay?: number
+  as?: "div" | "section" | "article" | "figure" | "li"
 }) {
-  return (
-    <m.div
-      className={className}
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.8, delay, ease }}
-    >
-      {children}
-    </m.div>
-  )
+  return <Tag className={cn("reveal", className)}>{children}</Tag>
 }
 
 export function Stagger({ children, className }: { children: React.ReactNode; className?: string }) {
-  return (
-    <m.ul
-      className={className}
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, margin: "-60px" }}
-      variants={{ hidden: {}, show: { transition: { staggerChildren: 0.06 } } }}
-    >
-      {children}
-    </m.ul>
-  )
+  return <ul className={className}>{children}</ul>
 }
 
 export function StaggerItem({ children, className }: { children: React.ReactNode; className?: string }) {
-  return (
-    <m.li
-      className={className}
-      variants={{
-        hidden: { opacity: 0, y: 16 },
-        show: { opacity: 1, y: 0, transition: { duration: 0.5, ease } },
-      }}
-    >
-      {children}
-    </m.li>
-  )
+  return <li className={cn("reveal", className)}>{children}</li>
 }
 
 export function ScrollProgress() {
-  const { scrollYProgress } = useScroll()
-  const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 30 })
   return (
-    <m.div
+    <div
       aria-hidden
-      style={{ scaleX }}
-      className="fixed inset-x-0 top-0 z-[60] h-0.5 origin-left bg-linear-to-r from-camwood via-gold to-forest"
+      className="scroll-progress fixed inset-x-0 top-0 z-60 h-px bg-linear-to-r from-camwood via-gold to-forest"
     />
   )
 }

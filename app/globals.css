@@ -8,7 +8,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-manrope);
-  --font-mono: var(--font-manrope);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-heading: var(--font-fraunces);
   --color-ring: var(--ring);
   --color-input: var(--input);
@@ -26,6 +26,8 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
 
   /* Igbo heritage palette */
   --color-camwood: var(--camwood);
@@ -35,6 +37,7 @@
   --color-uli: var(--uli);
   --color-nzu: var(--nzu);
   --color-gold: var(--gold);
+  --color-bronze: var(--bronze);
 
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
@@ -43,67 +46,74 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+
+  --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /*
   Palette drawn from the Igbo world:
-  nzu (white kaolin chalk), uli (indigo-black body-art dye),
-  ufie/camwood (red), palm-oil ochre, bronze gold (Igbo-Ukwu), forest green.
+  uli (the deep indigo-black of body-art dye), nzu (white kaolin chalk),
+  ufie / camwood red, palm-oil ochre, Igbo-Ukwu bronze and forest green.
 */
 :root {
-  --nzu: oklch(0.975 0.008 180);
-  --uli: oklch(0.21 0.03 220);
-  --camwood: oklch(0.46 0.09 195);
-  --ochre: oklch(0.63 0.14 40);
-  --gold: oklch(0.8 0.12 55);
-  --forest: oklch(0.5 0.1 155);
-  --indigo: oklch(0.45 0.1 275);
+  --uli: oklch(0.145 0.012 62);
+  --nzu: oklch(0.965 0.012 85);
+  --gold: oklch(0.82 0.11 78);
+  --bronze: oklch(0.7 0.12 62);
+  --camwood: oklch(0.5 0.15 32);
+  --ochre: oklch(0.56 0.13 62);
+  --forest: oklch(0.48 0.09 158);
+  --indigo: oklch(0.47 0.11 278);
 
-  --background: var(--nzu);
-  --foreground: var(--uli);
-  --card: oklch(0.99 0.005 180);
-  --card-foreground: var(--uli);
-  --popover: oklch(0.99 0.005 180);
-  --popover-foreground: var(--uli);
-  --primary: var(--camwood);
-  --primary-foreground: oklch(0.985 0.005 180);
-  --secondary: oklch(0.92 0.03 190);
-  --secondary-foreground: var(--uli);
-  --muted: oklch(0.94 0.015 190);
-  --muted-foreground: oklch(0.45 0.03 215);
-  --accent: oklch(0.92 0.04 50);
-  --accent-foreground: var(--uli);
-  --destructive: oklch(0.55 0.22 27);
-  --border: oklch(0.87 0.02 200);
-  --input: oklch(0.87 0.02 200);
-  --ring: var(--camwood);
-  --radius: 0.75rem;
+  --background: oklch(0.975 0.008 85);
+  --foreground: oklch(0.17 0.014 62);
+  --card: oklch(0.99 0.005 85);
+  --card-foreground: var(--foreground);
+  --popover: oklch(0.99 0.005 85);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.47 0.1 58);
+  --primary-foreground: oklch(0.985 0.006 85);
+  --secondary: oklch(0.94 0.014 82);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.93 0.012 82);
+  --muted-foreground: oklch(0.44 0.02 65);
+  --accent: oklch(0.92 0.03 78);
+  --accent-foreground: var(--foreground);
+  --destructive: oklch(0.52 0.2 27);
+  --success: oklch(0.47 0.11 155);
+  --warning: oklch(0.5 0.12 62);
+  --border: oklch(0.17 0.014 62 / 12%);
+  --input: oklch(0.17 0.014 62 / 18%);
+  --ring: var(--primary);
+  --radius: 0.625rem;
 }
 
 .dark {
-  --camwood: oklch(0.74 0.1 190);
-  --ochre: oklch(0.76 0.13 45);
-  --forest: oklch(0.74 0.1 155);
-  --indigo: oklch(0.75 0.09 275);
+  --camwood: oklch(0.7 0.14 32);
+  --ochre: oklch(0.78 0.12 70);
+  --forest: oklch(0.74 0.1 158);
+  --indigo: oklch(0.74 0.09 278);
 
-  --background: oklch(0.17 0.025 220);
-  --foreground: oklch(0.95 0.01 190);
-  --card: oklch(0.21 0.028 220);
-  --card-foreground: oklch(0.95 0.01 190);
-  --popover: oklch(0.21 0.028 220);
-  --popover-foreground: oklch(0.95 0.01 190);
-  --primary: var(--camwood);
-  --primary-foreground: oklch(0.18 0.03 220);
-  --secondary: oklch(0.27 0.03 215);
-  --secondary-foreground: oklch(0.95 0.01 190);
-  --muted: oklch(0.25 0.028 220);
-  --muted-foreground: oklch(0.78 0.02 200);
-  --accent: oklch(0.3 0.04 45);
-  --accent-foreground: oklch(0.95 0.01 190);
-  --destructive: oklch(0.7 0.19 22);
-  --border: oklch(1 0 0 / 12%);
-  --input: oklch(1 0 0 / 16%);
-  --ring: var(--camwood);
+  --background: oklch(0.13 0.01 62);
+  --foreground: oklch(0.955 0.012 85);
+  --card: oklch(0.17 0.012 62);
+  --card-foreground: var(--foreground);
+  --popover: oklch(0.18 0.012 62);
+  --popover-foreground: var(--foreground);
+  --primary: var(--gold);
+  --primary-foreground: oklch(0.16 0.014 62);
+  --secondary: oklch(0.19 0.012 62);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.22 0.012 62);
+  --muted-foreground: oklch(0.76 0.02 80);
+  --accent: oklch(0.26 0.03 70);
+  --accent-foreground: var(--foreground);
+  --destructive: oklch(0.7 0.19 25);
+  --success: oklch(0.75 0.13 155);
+  --warning: oklch(0.82 0.13 80);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: var(--gold);
 }
 
 @layer base {
@@ -113,17 +123,21 @@
   html {
     @apply font-sans;
     -webkit-tap-highlight-color: transparent;
+    scrollbar-gutter: stable;
   }
   body {
     @apply bg-background text-foreground;
     text-rendering: optimizeLegibility;
+    font-feature-settings: "ss01", "cv11";
   }
-  h1, h2, h3, h4 {
+  h1,
+  h2,
+  h3,
+  h4 {
     @apply font-heading;
     text-wrap: balance;
-    letter-spacing: -0.02em;
-    font-feature-settings: "liga", "dlig";
-    font-variation-settings: "SOFT" 50;
+    letter-spacing: -0.025em;
+    font-optical-sizing: auto;
   }
   p {
     text-wrap: pretty;
@@ -131,6 +145,10 @@
   ::selection {
     background: var(--gold);
     color: var(--uli);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
   }
 }
 
@@ -140,76 +158,35 @@
   }
 }
 
-/* ---------- Signature effects ---------- */
+/* ---------- Type & finishes ---------- */
 
-/* Uli line drawing: strokes draw themselves in */
-.uli-draw path,
-.uli-draw circle {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 0;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .uli-draw path,
-  .uli-draw circle {
-    stroke-dashoffset: 1;
-    animation: uli-draw 2.6s cubic-bezier(0.65, 0, 0.35, 1) forwards;
-  }
-  .uli-draw > :nth-child(2n) { animation-delay: 0.25s; }
-  .uli-draw > :nth-child(3n) { animation-delay: 0.5s; }
-}
-@keyframes uli-draw {
-  to { stroke-dashoffset: 0; }
-}
-
-/* The four-beat rhythm of the Igbo week: Eke, Orie, Afọ, Nkwọ */
-@media (prefers-reduced-motion: no-preference) {
-  .beat {
-    animation: beat 2.4s ease-in-out infinite;
-    transform-origin: bottom;
-  }
-  .beat:nth-child(2) { animation-delay: 0.6s; }
-  .beat:nth-child(3) { animation-delay: 1.2s; }
-  .beat:nth-child(4) { animation-delay: 1.8s; }
-  .ember {
-    animation: ember 3s ease-out 1 both;
-  }
-  .spin-slow {
-    animation: spin 90s linear infinite;
-  }
-}
-@keyframes beat {
-  0%, 70%, 100% { transform: scaleY(0.35); opacity: 0.5; }
-  15% { transform: scaleY(1); opacity: 1; }
-}
-@keyframes ember {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-/* Repeating uli motif as a subtle texture */
-.uli-texture {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='%23f0a87a' stroke-width='1.2' stroke-linecap='round'%3E%3Cpath d='M0 32c10-12 22-12 32 0s22 12 32 0'/%3E%3Ccircle cx='32' cy='32' r='3'/%3E%3Cpath d='M32 0v10M32 54v10'/%3E%3C/svg%3E");
-  background-size: 64px 64px;
-}
-
-.grain {
-  background-image: radial-gradient(oklch(1 0 0 / 5%) 1px, transparent 1px);
-  background-size: 3px 3px;
-}
-
-/* ---------- Premium finishes ---------- */
-
-/* Burnished bronze text, after Igbo-Ukwu castings */
-.text-bronze {
-  background: linear-gradient(100deg, oklch(0.7 0.11 50) 0%, oklch(0.9 0.09 75) 45%, oklch(0.74 0.12 55) 70%, oklch(0.86 0.1 70) 100%);
+/* Burnished bronze, after the Igbo-Ukwu castings */
+.text-bronze,
+.accent {
+  background: linear-gradient(100deg, oklch(0.72 0.11 58) 0%, oklch(0.92 0.08 82) 42%, oklch(0.76 0.12 62) 68%, oklch(0.88 0.09 78) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
+.accent {
+  font-style: italic;
+  font-weight: 400;
+  padding-right: 0.06em;
+}
+/* On light surfaces the bright bronze is too faint: use a deeper burnish. */
+.on-light .accent,
+:root:not(.dark) .surface-light .accent {
+  background: linear-gradient(100deg, oklch(0.45 0.1 55), oklch(0.6 0.12 68) 50%, oklch(0.47 0.1 58));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
 
-/* Hairline gold rule that fades at both ends */
+.eyebrow-index {
+  font-variant-numeric: tabular-nums;
+}
+
 .hairline {
-  background: linear-gradient(90deg, transparent, oklch(0.8 0.12 55 / 55%), transparent);
+  background: linear-gradient(90deg, transparent, oklch(0.82 0.11 78 / 55%), transparent);
 }
 
 /* Film grain for dark, cinematic surfaces */
@@ -218,76 +195,227 @@
   mix-blend-mode: overlay;
 }
 
-/* Soft, layered luxury shadow */
+/* Repeating uli motif as a subtle texture */
+.uli-texture {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' fill='none' stroke='%23d9b779' stroke-width='1' stroke-linecap='round'%3E%3Cpath d='M0 32c10-12 22-12 32 0s22 12 32 0'/%3E%3Ccircle cx='32' cy='32' r='3'/%3E%3Cpath d='M32 0v10M32 54v10'/%3E%3C/svg%3E");
+  background-size: 64px 64px;
+}
+
 .shadow-luxe {
   box-shadow:
     0 1px 0 oklch(1 0 0 / 6%) inset,
-    0 2px 4px oklch(0.15 0.03 220 / 6%),
-    0 12px 24px -8px oklch(0.15 0.03 220 / 10%),
-    0 40px 80px -24px oklch(0.15 0.03 220 / 18%);
+    0 2px 4px oklch(0.1 0.01 62 / 8%),
+    0 16px 32px -12px oklch(0.1 0.01 62 / 22%),
+    0 48px 96px -32px oklch(0.1 0.01 62 / 35%);
 }
 
-/* Premium card: fine border, lift on hover */
+/* Premium card: fine border that warms to bronze, lift on hover */
 .card-luxe {
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.6s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.6s;
+  transition:
+    transform 0.7s var(--ease-luxe),
+    box-shadow 0.7s var(--ease-luxe),
+    border-color 0.7s var(--ease-luxe);
 }
-.card-luxe:hover {
-  transform: translateY(-4px);
-  border-color: oklch(0.8 0.12 55 / 45%);
-  box-shadow: 0 30px 60px -30px oklch(0.15 0.03 220 / 30%);
+@media (hover: hover) {
+  .card-luxe:hover {
+    transform: translateY(-4px);
+    border-color: oklch(0.82 0.11 78 / 45%);
+    box-shadow: 0 40px 80px -40px oklch(0.1 0.01 62 / 45%);
+  }
 }
+
+/* Gold frame drawn in by a pseudo-element */
+.frame-gold {
+  position: relative;
+}
+.frame-gold::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid oklch(0.82 0.11 78 / 22%);
+  pointer-events: none;
+}
+
+/* ---------- Motion (CSS only: no JavaScript ships for animation) ---------- */
 
 @media (prefers-reduced-motion: no-preference) {
-  .float-slow {
-    animation: float-slow 9s ease-in-out infinite;
+  .rise {
+    animation: rise 1.2s var(--ease-luxe) both;
   }
-  .sheen::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(115deg, transparent 35%, oklch(1 0 0 / 18%) 50%, transparent 65%);
-    background-size: 250% 100%;
-    animation: sheen 7s ease-in-out 1.2s infinite;
-    pointer-events: none;
+  .emerge {
+    animation: emerge 2.6s var(--ease-luxe) both;
+  }
+  .beat {
+    animation: beat 2.4s ease-in-out infinite;
+    transform-origin: bottom;
+  }
+  .beat:nth-child(2) { animation-delay: 0.6s; }
+  .beat:nth-child(3) { animation-delay: 1.2s; }
+  .beat:nth-child(4) { animation-delay: 1.8s; }
+  .marquee-track {
+    animation: marquee 60s linear infinite;
+  }
+  .spin-slow {
+    animation: spin 120s linear infinite;
+  }
+
+  /* Scroll-driven reveals, where supported. Elsewhere content simply shows. */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+    .reveal-img img {
+      animation: settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 50%;
+    }
+    .parallax {
+      animation: parallax linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
   }
 }
-@keyframes float-slow {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: none; }
 }
-@keyframes sheen {
-  0% { background-position: 150% 0; }
-  30%, 100% { background-position: -100% 0; }
+/* The hero photograph stays visible from the first frame (it is the LCP
+   element), and settles from a slight zoom. */
+@keyframes emerge {
+  from { transform: scale(1.1); }
+  to { transform: scale(1.02); }
+}
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes settle {
+  from { transform: scale(1.14); }
+  to { transform: scale(1); }
+}
+@keyframes parallax {
+  from { transform: translateY(-6%); }
+  to { transform: translateY(6%); }
+}
+@keyframes beat {
+  0%, 70%, 100% { transform: scaleY(0.35); opacity: 0.5; }
+  15% { transform: scaleY(1); opacity: 1; }
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+/* Reading progress */
+.scroll-progress {
+  transform: scaleX(0);
+  transform-origin: left;
+}
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    animation: progress linear both;
+    animation-timeline: scroll(root);
+  }
+}
+@keyframes progress {
+  to { transform: scaleX(1); }
+}
+
+/* ---------- Site header: clear over the hero, glass once scrolled ---------- */
+
+.site-header {
+  background: oklch(0.145 0.012 62 / 82%);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+  border-bottom: 1px solid oklch(1 0 0 / 8%);
+}
+@supports (animation-timeline: scroll()) {
+  .site-header {
+    animation: header-glass linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 220px;
+  }
+}
+@keyframes header-glass {
+  from {
+    background: oklch(0.145 0.012 62 / 0%);
+    border-bottom-color: oklch(1 0 0 / 0%);
+    -webkit-backdrop-filter: blur(0) saturate(1);
+    backdrop-filter: blur(0) saturate(1);
+  }
+  to {
+    background: oklch(0.145 0.012 62 / 82%);
+    border-bottom-color: oklch(1 0 0 / 8%);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    backdrop-filter: blur(18px) saturate(1.4);
+  }
+}
+
+/* Mobile menu (native popover: works without JavaScript) */
+.site-menu {
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: var(--uli);
+  color: var(--nzu);
+}
+.site-menu::backdrop {
+  background: oklch(0.1 0.01 62 / 60%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site-menu {
+    transition:
+      opacity 0.4s var(--ease-luxe),
+      transform 0.5s var(--ease-luxe),
+      overlay 0.5s allow-discrete,
+      display 0.5s allow-discrete;
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  .site-menu:popover-open {
+    opacity: 1;
+    transform: none;
+  }
+  @starting-style {
+    .site-menu:popover-open {
+      opacity: 0;
+      transform: translateY(-12px);
+    }
+  }
 }
 
 /* ---------- Emerging photograph (heroes) ---------- */
 
-/* Frosted veil: blur that thins out as it reaches into the photo */
 .veil-blur {
-  -webkit-mask-image: linear-gradient(to top, #000 30%, transparent 62%);
-  mask-image: linear-gradient(to top, #000 30%, transparent 62%);
+  -webkit-mask-image: linear-gradient(to top, #000 28%, transparent 60%);
+  mask-image: linear-gradient(to top, #000 28%, transparent 60%);
 }
 @media (min-width: 64rem) {
   .veil-blur {
-    -webkit-mask-image: linear-gradient(to right, #000 8%, transparent 48%);
-    mask-image: linear-gradient(to right, #000 8%, transparent 48%);
+    -webkit-mask-image: linear-gradient(to right, #000 6%, transparent 46%);
+    mask-image: linear-gradient(to right, #000 6%, transparent 46%);
   }
 }
 
-/* The photograph settles into place on load */
-@media (prefers-reduced-motion: no-preference) {
-  .emerge {
-    animation: emerge 2.4s cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-  .rise {
-    animation: rise 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
+/* ---------- Long-form reading ---------- */
+
+.prose-nomeh > :first-child {
+  margin-top: 0;
 }
-@keyframes emerge {
-  from { opacity: 0; transform: scale(1.12) translateX(3%); }
-  to { opacity: 1; transform: scale(1.02) translateX(0); }
-}
-@keyframes rise {
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: translateY(0); }
+.prose-nomeh p:first-of-type::first-letter {
+  font-family: var(--font-fraunces);
+  float: left;
+  font-size: 4.6em;
+  line-height: 0.82;
+  padding: 0.06em 0.12em 0 0;
+  color: var(--primary);
 }

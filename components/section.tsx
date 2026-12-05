@@ -1,12 +1,32 @@
+import Link from "next/link"
 import { cn } from "@/lib/utils"
-import type { Photo } from "@/lib/images"
+import type { CmsImage as CmsImageType } from "@/convex/lib/validators"
 import { Reveal } from "@/components/motion"
 import { EmergingPhoto } from "@/components/emerging-photo"
+import { Accent } from "@/components/site/accent"
 
-export function Eyebrow({ children, className }: { children: React.ReactNode; className?: string }) {
+export function Container({ children, className }: { children: React.ReactNode; className?: string }) {
+  return <div className={cn("mx-auto w-full max-w-[90rem] px-5 sm:px-8 lg:px-12", className)}>{children}</div>
+}
+
+export function Eyebrow({
+  children,
+  index,
+  className,
+}: {
+  children: React.ReactNode
+  index?: string
+  className?: string
+}) {
   return (
-    <p className={cn("flex items-center gap-4 text-[0.7rem] font-semibold uppercase tracking-[0.38em] text-primary", className)}>
-      <span aria-hidden className="h-px w-10 bg-linear-to-r from-transparent to-current" />
+    <p
+      className={cn(
+        "flex items-center gap-4 text-[0.7rem] font-semibold uppercase tracking-[0.38em] text-primary",
+        className
+      )}
+    >
+      {index && <span className="eyebrow-index font-heading text-sm tracking-normal normal-case italic">{index}</span>}
+      <span aria-hidden className="h-px w-10 bg-current opacity-60" />
       {children}
     </p>
   )
@@ -14,23 +34,61 @@ export function Eyebrow({ children, className }: { children: React.ReactNode; cl
 
 export function SectionHeading({
   eyebrow,
+  index,
   title,
   lead,
   className,
   as: Tag = "h2",
+  id,
+  align = "left",
 }: {
   eyebrow: string
-  title: React.ReactNode
+  index?: string
+  title: string
   lead?: React.ReactNode
   className?: string
   as?: "h1" | "h2"
+  id?: string
+  align?: "left" | "center"
 }) {
   return (
-    <Reveal className={cn("max-w-3xl", className)}>
-      <Eyebrow>{eyebrow}</Eyebrow>
-      <Tag className="mt-5 text-4xl leading-[1.08] font-medium tracking-[-0.03em] sm:text-5xl">{title}</Tag>
-      {lead && <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{lead}</p>}
+    <Reveal className={cn("max-w-3xl", align === "center" && "mx-auto text-center", className)}>
+      <Eyebrow index={index} className={align === "center" ? "justify-center" : undefined}>
+        {eyebrow}
+      </Eyebrow>
+      <Tag
+        id={id}
+        className="mt-6 text-[clamp(2.5rem,5.5vw,4.75rem)] leading-[0.98] font-light tracking-[-0.035em]"
+      >
+        <Accent>{title}</Accent>
+      </Tag>
+      {lead && <p className="mt-6 text-lg leading-relaxed text-muted-foreground sm:text-xl">{lead}</p>}
     </Reveal>
+  )
+}
+
+export type Crumb = { href?: string; label: string }
+
+export function Breadcrumbs({ items }: { items: Crumb[] }) {
+  return (
+    <nav aria-label="Breadcrumb">
+      <ol className="flex flex-wrap items-center gap-2 text-xs tracking-[0.2em] text-nzu/70 uppercase">
+        {items.map((c, i) => (
+          <li key={c.label} className="flex items-center gap-2">
+            {i > 0 && <span aria-hidden className="text-gold/60">/</span>}
+            {c.href ? (
+              <Link href={c.href} className="inline-flex min-h-11 items-center hover:text-gold">
+                {c.label}
+              </Link>
+            ) : (
+              <span aria-current="page" className="text-nzu">
+                {c.label}
+              </span>
+            )}
+          </li>
+        ))}
+      </ol>
+    </nav>
   )
 }
 
@@ -38,37 +96,52 @@ export function PageHero({
   eyebrow,
   title,
   lead,
-  photo,
+  image,
   position,
+  crumbs,
+  children,
 }: {
   eyebrow: string
-  title: React.ReactNode
+  title: string
   lead: React.ReactNode
-  photo: Photo
+  image?: CmsImageType
   position?: string
+  crumbs?: Crumb[]
+  children?: React.ReactNode
 }) {
   return (
     <section className="relative isolate overflow-hidden bg-uli text-nzu">
-      <EmergingPhoto photo={photo} priority position={position} className="h-[52svh] max-h-[30rem] lg:w-[58%]" />
-      <div className="noise pointer-events-none absolute inset-0 opacity-[0.16]" aria-hidden />
-      <div className="relative mx-auto flex min-h-[36rem] max-w-7xl flex-col justify-end px-4 pt-[34svh] pb-14 sm:px-6 lg:min-h-[40rem] lg:justify-center lg:py-28">
-        <div className="max-w-2xl">
-          <p className="rise flex items-center gap-4 text-[0.68rem] font-semibold uppercase tracking-[0.4em] text-gold">
-            <span aria-hidden className="h-px w-10 bg-linear-to-r from-transparent to-gold" />
+      {image && (
+        <EmergingPhoto
+          image={image}
+          preload
+          position={position}
+          className="h-[58svh] max-h-[36rem] lg:w-[60%]"
+        />
+      )}
+      <div className="noise pointer-events-none absolute inset-0 opacity-[0.14]" aria-hidden />
+      <Container
+        className={cn(
+          "relative flex flex-col justify-end pb-16 lg:justify-center lg:pt-36 lg:pb-24",
+          image ? "min-h-160 pt-[38svh] lg:min-h-184" : "min-h-112 pt-36"
+        )}
+      >
+        {crumbs && <div className="rise mb-6">{<Breadcrumbs items={crumbs} />}</div>}
+        <div className="max-w-3xl">
+          <p className="rise flex items-center gap-4 text-[0.68rem] font-semibold uppercase tracking-[0.42em] text-gold">
+            <span aria-hidden className="h-px w-12 bg-linear-to-r from-transparent to-gold" />
             {eyebrow}
           </p>
-          <h1 className="rise mt-5 text-[clamp(2.9rem,11vw,5.5rem)] leading-[0.95] font-medium tracking-[-0.04em] [animation-delay:120ms]">
-            {title}
+          <h1 className="rise mt-6 text-[clamp(3.2rem,10vw,7.5rem)] leading-[0.9] font-light tracking-[-0.045em] [animation-delay:120ms]">
+            <Accent>{title}</Accent>
           </h1>
-          <p className="rise mt-6 max-w-xl text-base leading-relaxed text-nzu/80 [animation-delay:240ms] sm:text-lg">
+          <p className="rise mt-8 max-w-xl text-base leading-relaxed text-nzu/80 [animation-delay:240ms] sm:text-lg lg:text-xl">
             {lead}
           </p>
+          {children}
         </div>
-      </div>
+      </Container>
+      <div className="hairline absolute inset-x-0 bottom-0 h-px" aria-hidden />
     </section>
   )
-}
-
-export function Container({ children, className }: { children: React.ReactNode; className?: string }) {
-  return <div className={cn("mx-auto max-w-7xl px-4 sm:px-6", className)}>{children}</div>
 }
