@@ -419,3 +419,209 @@
   padding: 0.06em 0.12em 0 0;
   color: var(--primary);
 }
+
+/* ---------- Four Villages: CSS 3D compass (components/four-villages.tsx) ----------
+   A tilted round ground carrying four stacked-disc pedestals and a taller
+   central drum, seen from a fixed angle (--spin) that is not animated: a
+   turning scene changes its projected size and made the page shift. Labels
+   counter-rotate (billboards) so they face the reader. The scene is clipped to
+   its own box so nothing in 3D can affect page layout or scrolling. */
+
+@property --spin {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 45deg; /* villages on the diagonals: 1 back-right, clockwise */
+}
+@property --tilt {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 56deg;
+}
+
+.v3d {
+  position: relative;
+  aspect-ratio: 1 / 0.76;
+  container-type: inline-size;
+  perspective: 1400px;
+  perspective-origin: 50% 30%;
+  overflow: clip;
+  contain: layout paint;
+  --tilt: 56deg;
+}
+.v3d-stage {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100cqw;
+  height: 100cqw;
+  margin-top: -44cqw;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--tilt)) rotateZ(var(--spin));
+}
+.v3d-stage span,
+.v3d-node {
+  position: absolute;
+  display: block;
+}
+.v3d-ground {
+  inset: 3cqw;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, oklch(0.82 0.11 78 / 22%) 0%, oklch(0.82 0.11 78 / 8%) 38%, transparent 70%),
+    repeating-radial-gradient(circle, transparent 0 2.4cqw, oklch(0.5 0.05 70 / 7%) 2.4cqw 2.55cqw);
+}
+.v3d-ring {
+  border-radius: 50%;
+  transform: translateZ(0.5px);
+}
+.v3d-ring-outer {
+  inset: calc(50cqw - 35cqw);
+  border: 0.35cqw dashed oklch(0.6 0.08 70 / 45%);
+}
+.v3d-ring-inner {
+  inset: calc(50cqw - 21cqw);
+  border: 1px solid oklch(0.6 0.08 70 / 28%);
+}
+.v3d-path {
+  left: 50%;
+  top: 50%;
+  height: 0.6cqw;
+  margin-top: -0.3cqw;
+  transform-origin: 0 50%;
+  border-radius: 1cqw;
+  background: linear-gradient(90deg, var(--gold), var(--tone));
+  opacity: 0.85;
+  overflow: hidden;
+}
+.v3d-path::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 8cqw;
+  left: -8cqw;
+  background: linear-gradient(90deg, transparent, oklch(1 0 0 / 85%), transparent);
+}
+.v3d-node {
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+}
+.v3d-lift {
+  transform-style: preserve-3d;
+  transition: transform 0.6s var(--ease-luxe);
+}
+.v3d-node:hover .v3d-lift {
+  transform: translateZ(3cqw);
+}
+.v3d-disc {
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+}
+.v3d-shadow {
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%) translateZ(0.8px);
+  border-radius: 50%;
+  background: radial-gradient(circle, oklch(0.2 0.02 62 / 30%), oklch(0.2 0.02 62 / 10%) 40%, transparent 68%);
+}
+.v3d-halo {
+  left: 0;
+  top: 0;
+  width: 46cqw;
+  height: 46cqw;
+  transform: translate(-50%, -50%) translateZ(1px);
+  border-radius: 50%;
+  background: radial-gradient(circle, oklch(0.82 0.11 78 / 30%), transparent 62%);
+}
+.v3d-billboard {
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  transform: translateZ(var(--z)) rotateZ(calc(-1 * var(--spin))) rotateX(calc(-1 * var(--tilt)));
+}
+.v3d-label {
+  left: 0;
+  bottom: 0;
+  transform: translateX(-50%);
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  white-space: nowrap;
+  padding-bottom: 0.4cqw;
+}
+.v3d-num {
+  font-size: max(22px, 7cqw);
+  line-height: 0.9;
+  font-style: italic;
+  font-weight: 300;
+  color: var(--tone);
+  text-shadow: 0 0.3cqw 1.2cqw var(--background);
+}
+.v3d-name {
+  margin-top: 0.6cqw;
+  padding: 0.5cqw 1.6cqw;
+  border-radius: 99px;
+  background: color-mix(in oklch, var(--card) 88%, transparent);
+  border: 1px solid color-mix(in oklch, var(--tone) 45%, transparent);
+  font-size: max(9px, 2.3cqw);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--foreground);
+  transition: border-color 0.3s;
+}
+.v3d-node:hover .v3d-name {
+  border-color: var(--tone);
+  color: var(--tone);
+}
+/* Lies flat on the centre drum's top, turned against --spin so it stays upright. */
+.v3d-flat {
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  transform: translateZ(var(--z)) rotateZ(calc(-1 * var(--spin)));
+}
+.v3d-title {
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%);
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  white-space: nowrap;
+  color: var(--nzu);
+  pointer-events: none;
+}
+.v3d-title > span:first-child {
+  font-size: max(18px, 5.4cqw);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+.v3d-sub {
+  position: static !important;
+  margin-top: 0.8cqw;
+  font-size: max(8px, 1.9cqw);
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.v3d-label > span,
+.v3d-title > span {
+  position: static !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .v3d-path::after {
+    animation: v3d-flow 3.6s var(--ease-luxe) infinite;
+  }
+}
+@keyframes v3d-flow {
+  from { left: -8cqw; }
+  to { left: 100%; }
+}
