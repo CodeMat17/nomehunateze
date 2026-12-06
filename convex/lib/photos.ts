@@ -1,7 +1,7 @@
 /*
   Bundled photography used to seed the CMS media library. Every image is freely
   licensed from Wikimedia Commons and re-encoded to .webp in /public/images.
-  Credits are stored with each media item and listed on /credits. Replace them
+  Credits are stored with each media item. Replace them
   with the community's own photography from the dashboard.
 */
 

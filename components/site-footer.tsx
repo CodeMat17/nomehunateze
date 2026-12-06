@@ -112,14 +112,11 @@ export function SiteFooter({
           <p>
             © {new Date().getFullYear()} {settings.siteName} Heritage. {settings.footerNote}
           </p>
-          <p className="flex gap-6">
-            <Link href="/credits" className="inline-flex min-h-11 items-center underline-offset-4 hover:text-gold hover:underline">
-              Photo credits
-            </Link>
+          {/* <p className="flex gap-6">
             <Link href="/sign-in" rel="nofollow" className="inline-flex min-h-11 items-center underline-offset-4 hover:text-gold hover:underline">
               Staff sign in
             </Link>
-          </p>
+          </p> */}
         </div>
       </div>
     </footer>

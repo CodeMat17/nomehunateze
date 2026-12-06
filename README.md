@@ -58,7 +58,7 @@ See [.env.example](.env.example) for the full list of variables.
 | Journal | Blog posts with a rich-text editor, drafts, publish dates, featured post |
 | Villages | The four villages, their sub-villages, colours and images |
 | Collections | Timeline, culture, land features, facts, market days, borders… |
-| Media library | Cloudinary uploads, alt text and photo credits (feeds `/credits`) |
+| Media library | Cloudinary uploads, alt text and photo credits |
 | Site settings *(admin)* | Name, tagline, default SEO, sharing image, socials, announcement bar |
 | Team & access *(admin)* | Create accounts (temporary password), reset passwords, change roles, remove access |
 | Account | Change your own password |

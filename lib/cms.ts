@@ -36,8 +36,6 @@ export const getPosts = unstable_cache(
 
 export const getPost = unstable_cache((slug: string) => fetchQuery(api.public.post, { slug }), ["post"], opts)
 
-export const getCredits = unstable_cache(() => fetchQuery(api.public.credits, {}), ["credits"], opts)
-
 export const getSitemapData = unstable_cache(() => fetchQuery(api.public.sitemap, {}), ["sitemap"], opts)
 
 /* ---------- Page content helpers ---------- */

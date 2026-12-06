@@ -64,7 +64,7 @@ const hero = (eyebrow: string, title: string, lead: string, image: CmsImage, pos
   ],
 })
 
-export const PAGE_KEYS = ["home", "our-story", "villages", "our-land", "our-culture", "blog", "credits"] as const
+export const PAGE_KEYS = ["home", "our-story", "villages", "our-land", "our-culture", "blog"] as const
 export type PageKey = (typeof PAGE_KEYS)[number]
 
 export const PAGE_DEFS: Record<PageKey, PageDef> = {
@@ -366,27 +366,6 @@ export const PAGE_DEFS: Record<PageKey, PageDef> = {
         "Journal — News and Heritage Notes from Nomeh Unateze",
         "News, reflections and heritage notes from the four ancestral villages of Nomeh Unateze — Uhuafor, Amigbo, Ime-ama and Amukabi."
       ),
-    ],
-  },
-  credits: {
-    key: "credits",
-    label: "Photo Credits",
-    path: "/credits",
-    description: "Licences for photography, generated from the media library.",
-    groups: [
-      {
-        title: "Header",
-        fields: [
-          t("heroEyebrow", "Eyebrow", "Photo Credits"),
-          t("heroTitle", "Title", "With thanks to the *photographers*"),
-          ta(
-            "heroLead",
-            "Lead",
-            "The photographs on this site are shared under free licences, many from Wikimedia Commons. Photos from the community of Nomeh itself will replace them as our archive grows."
-          ),
-        ],
-      },
-      seo("Photo Credits", "Credits and licences for the photography used on the Nomeh Unateze heritage website."),
     ],
   },
 }

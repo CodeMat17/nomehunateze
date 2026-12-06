@@ -95,24 +95,6 @@ export const post = query({
   },
 })
 
-export const credits = query({
-  args: {},
-  handler: async (ctx) => {
-    const media = await ctx.db.query("media").collect()
-    return media
-      .filter((m) => m.credit || m.license)
-      .map((m) => ({
-        _id: m._id,
-        src: m.src,
-        width: m.width,
-        height: m.height,
-        alt: m.alt,
-        credit: m.credit,
-        license: m.license,
-        sourceUrl: m.sourceUrl,
-      }))
-  },
-})
 
 export const sitemap = query({
   args: {},

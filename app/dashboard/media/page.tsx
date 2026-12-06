@@ -61,7 +61,7 @@ function Details({ media, onClose }: { media: Doc<"media">; onClose: () => void 
         <Field label="Photographer / credit">
           {(id) => <Input id={id} value={d.credit} onChange={(e) => setD({ ...d, credit: e.target.value })} />}
         </Field>
-        <Field label="Licence" help="e.g. CC BY 4.0. Images with a credit or licence are listed on /credits.">
+        <Field label="Licence" help="e.g. CC BY 4.0. Stored with the image in the media library.">
           {(id) => <Input id={id} value={d.license} onChange={(e) => setD({ ...d, license: e.target.value })} />}
         </Field>
         <Field label="Source link">
