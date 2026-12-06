@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next"
 import { getSitemapData } from "@/lib/cms"
 import { SITE_URL } from "@/lib/site"
 
-export const revalidate = 3600
+export const revalidate = false // refreshed only by dashboard saves (see lib/cms.ts)
 
 const PAGES: { path: string; key: string; priority: number }[] = [
   { path: "", key: "home", priority: 1 },

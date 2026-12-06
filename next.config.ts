@@ -11,11 +11,6 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  // The generated Open Graph images (lib/og.tsx) read fonts and bundled photos
-  // from disk at request time; make sure they are deployed with the server.
-  outputFileTracingIncludes: {
-    "/**": ["./assets/og/**/*", "./public/images/**/*"],
-  },
   images: {
     // Cloudinary does the resizing, format negotiation (AVIF/WebP) and
     // compression; see lib/cloudinary-loader.ts.
@@ -37,3 +32,7 @@ const nextConfig: NextConfig = {
 }
 
 export default nextConfig
+
+// Makes Cloudflare bindings (getCloudflareContext) available during `next dev`.
+import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare"
+initOpenNextCloudflareForDev()

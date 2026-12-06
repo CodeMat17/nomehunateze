@@ -8,10 +8,11 @@ import type { CmsImage, CollectionKey, PageValue } from "@/convex/lib/validators
 /*
   Server-side, cached access to published CMS content. Every read is tagged
   "cms"; saving in the dashboard expires the tag, so pages are rebuilt with the
-  new content on their next visit. Pages are otherwise served statically.
+  new content on their next visit. There is no time-based refresh: Convex is
+  only queried again after a dashboard save, never on a timer.
 */
 export const CMS_TAG = "cms"
-const opts = { tags: [CMS_TAG], revalidate: 3600 }
+const opts = { tags: [CMS_TAG], revalidate: false as const }
 
 export const getSite = unstable_cache(() => fetchQuery(api.public.site, {}), ["site"], opts)
 

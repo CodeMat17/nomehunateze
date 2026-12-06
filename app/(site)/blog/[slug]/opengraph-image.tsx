@@ -5,7 +5,7 @@ import { formatDate } from "@/lib/site"
 export const alt = "A story from the Nomeh Unateze Journal"
 export const size = OG_SIZE
 export const contentType = OG_CONTENT_TYPE
-export const revalidate = 3600
+export const revalidate = false // refreshed only by dashboard saves (see lib/cms.ts)
 
 export async function generateStaticParams() {
   const posts = await getPosts()

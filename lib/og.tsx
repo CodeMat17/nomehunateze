@@ -1,35 +1,70 @@
 import "server-only"
-import { readFile } from "node:fs/promises"
-import { join, normalize, sep } from "node:path"
+import { getCloudflareContext } from "@opennextjs/cloudflare"
 import { ImageResponse } from "next/og"
-import sharp from "sharp"
 import { cloudinaryFill } from "@/lib/cloudinary"
 import { SITE_URL } from "@/lib/site"
 
 /*
   Shared renderer for the dynamic Open Graph images (villages, journal posts).
-  ImageResponse can only produce PNG, which for a photographic card is several
-  hundred KB. We render the card, then re-encode it as a progressive JPEG with
-  sharp so link previews stay small (typically 60–120 KB) and load fast on
-  WhatsApp, Facebook, X and LinkedIn.
+  Runs on Cloudflare Workers, so there is no sharp and no file system: fonts and
+  photos are static files under /public, read through the Workers ASSETS binding
+  (or from disk during `next dev` / `next build`, which run on Node).
+
+  Satori cannot decode WebP, so the bundled /images/*.webp photos have
+  pre-rendered 1200×630 JPEG copies in /public/og (same name, .jpg).
+  Cloudinary photos are fetched as cropped JPEGs (f_jpg).
 */
 
 export const OG_SIZE = { width: 1200, height: 630 }
-export const OG_CONTENT_TYPE = "image/jpeg"
+export const OG_CONTENT_TYPE = "image/png"
 
-const ROOT = process.cwd()
-const PUBLIC_DIR = join(ROOT, "public")
+/** Reads a file under /public. Returns undefined if it is missing. */
+async function readPublic(path: string): Promise<ArrayBuffer | undefined> {
+  try {
+    const { env } = await getCloudflareContext({ async: true })
+    if (env.ASSETS) {
+      const res = await env.ASSETS.fetch(new URL(path, "https://assets.local"))
+      if (res.ok) return await res.arrayBuffer()
+    }
+  } catch {
+    // Not running on Workers.
+  }
+  // `next dev` / `next build` run on Node, where the dev ASSETS proxy may not
+  // serve /public yet; read the file from disk instead.
+  try {
+    const { readFile } = await import("node:fs/promises")
+    const { join } = await import("node:path")
+    const buf = await readFile(join(process.cwd(), "public", path))
+    return buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength) as ArrayBuffer
+  } catch {
+    return undefined
+  }
+}
 
-// Satori needs static (non-variable) TTF/OTF fonts. Read once per server instance.
-const fonts = Promise.all([
-  readFile(join(ROOT, "assets/og/Fraunces-Light.ttf")),
-  readFile(join(ROOT, "assets/og/Fraunces-Italic.ttf")),
-  readFile(join(ROOT, "assets/og/Manrope-SemiBold.ttf")),
-]).then(([light, italic, sans]) => [
-  { name: "Fraunces", data: light, weight: 300 as const, style: "normal" as const },
-  { name: "Fraunces", data: italic, weight: 400 as const, style: "italic" as const },
-  { name: "Manrope", data: sans, weight: 600 as const, style: "normal" as const },
-])
+async function loadFonts() {
+  const [light, italic, sans] = await Promise.all([
+    readPublic("/fonts/Fraunces-Light.ttf"),
+    readPublic("/fonts/Fraunces-Italic.ttf"),
+    readPublic("/fonts/Manrope-SemiBold.ttf"),
+  ])
+  if (!light || !italic || !sans) throw new Error("OG fonts missing from /public/fonts")
+  return [
+    { name: "Fraunces", data: light, weight: 300 as const, style: "normal" as const },
+    { name: "Fraunces", data: italic, weight: 400 as const, style: "italic" as const },
+    { name: "Manrope", data: sans, weight: 600 as const, style: "normal" as const },
+  ]
+}
+
+// Satori needs static (non-variable) TTF/OTF fonts. Loaded once per instance;
+// retried on the next request if loading failed.
+let fonts: ReturnType<typeof loadFonts> | undefined
+function getFonts() {
+  fonts ??= loadFonts().catch((e) => {
+    fonts = undefined
+    throw e
+  })
+  return fonts
+}
 
 /** Accent colours for each village tone (hex approximations of the site's oklch tokens). */
 export const TONE_HEX: Record<string, string> = {
@@ -41,31 +76,29 @@ export const TONE_HEX: Record<string, string> = {
 const GOLD = "#d9b779"
 const INK = "#110f0c"
 
+const toDataUri = (data: ArrayBuffer, type: string) => `data:${type};base64,${Buffer.from(data).toString("base64")}`
+
 /**
- * Loads a CMS image (a Cloudinary URL or a file under /public) as a small JPEG
- * data URI, cropped to the card. Satori cannot decode WebP, so everything is
- * normalised through sharp. Returns undefined on any failure so the card still renders.
+ * Loads a CMS image (a Cloudinary URL or a bundled /images photo) as a JPEG or
+ * PNG data URI. Returns undefined on any failure so the card still renders.
  */
 async function loadPhoto(src: string | undefined): Promise<string | undefined> {
   if (!src) return undefined
   try {
-    let input: Buffer
     if (src.startsWith("/")) {
-      const file = normalize(join(PUBLIC_DIR, decodeURIComponent(src.split("?")[0])))
-      if (!file.startsWith(PUBLIC_DIR + sep)) return undefined
-      input = await readFile(file)
-    } else if (src.startsWith("https://")) {
-      const res = await fetch(cloudinaryFill(src, OG_SIZE.width, OG_SIZE.height), { signal: AbortSignal.timeout(8000) })
-      if (!res.ok) return undefined
-      input = Buffer.from(await res.arrayBuffer())
-    } else {
-      return undefined
+      const path = decodeURIComponent(src.split("?")[0])
+      const m = /^\/images\/([\w-]+)\.\w+$/.exec(path)
+      if (!m) return undefined
+      const data = await readPublic(`/og/${m[1]}.jpg`)
+      return data && toDataUri(data, "image/jpeg")
     }
-    const jpg = await sharp(input)
-      .resize(OG_SIZE.width, OG_SIZE.height, { fit: "cover", position: sharp.strategy.attention })
-      .jpeg({ quality: 72 })
-      .toBuffer()
-    return `data:image/jpeg;base64,${jpg.toString("base64")}`
+    if (src.startsWith("https://")) {
+      const res = await fetch(cloudinaryFill(src, OG_SIZE.width, OG_SIZE.height), { signal: AbortSignal.timeout(8000) })
+      const type = res.headers.get("content-type")?.split(";")[0] ?? ""
+      if (!res.ok || !["image/jpeg", "image/png"].includes(type)) return undefined
+      return toDataUri(await res.arrayBuffer(), type)
+    }
+    return undefined
   } catch {
     return undefined
   }
@@ -84,13 +117,13 @@ export type OgCard = {
   mark?: string
 }
 
-/** Renders a 1200×630 branded card and returns it as a cached JPEG response. */
+/** Renders a 1200×630 branded card as a PNG response. */
 export async function renderOgImage({ eyebrow, title, subtitle, photo, accent = GOLD, mark }: OgCard) {
-  const [fontList, bg] = await Promise.all([fonts, loadPhoto(photo)])
+  const [fontList, bg] = await Promise.all([getFonts(), loadPhoto(photo)])
   const host = new URL(SITE_URL).host.replace(/^www\./, "")
   const heading = clip(title, 90)
 
-  const png = new ImageResponse(
+  return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", position: "relative", background: INK, color: "#f5efe4" }}>
         {bg && (
@@ -164,17 +197,10 @@ export async function renderOgImage({ eyebrow, title, subtitle, photo, accent = 
         </div>
       </div>
     ),
-    { ...OG_SIZE, fonts: fontList }
+    {
+      ...OG_SIZE,
+      fonts: fontList,
+      headers: { "Cache-Control": "public, max-age=86400, stale-while-revalidate=604800" },
+    }
   )
-
-  const jpg = await sharp(Buffer.from(await png.arrayBuffer()))
-    .jpeg({ quality: 78, progressive: true, mozjpeg: true })
-    .toBuffer()
-
-  return new Response(new Uint8Array(jpg), {
-    headers: {
-      "Content-Type": OG_CONTENT_TYPE,
-      "Cache-Control": "public, max-age=86400, stale-while-revalidate=604800",
-    },
-  })
 }

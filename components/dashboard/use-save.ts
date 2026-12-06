@@ -19,7 +19,7 @@ export function useSave() {
       try {
         await revalidateSite()
       } catch {
-        toast.warning("Saved. The live site will update within the hour.")
+        toast.warning("Saved, but the live site didn't refresh. Save again to publish the change.")
         return result
       }
       toast.success(success)

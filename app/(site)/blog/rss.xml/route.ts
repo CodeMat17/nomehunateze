@@ -1,7 +1,7 @@
 import { getPosts, getSite } from "@/lib/cms"
 import { SITE_URL } from "@/lib/site"
 
-export const revalidate = 3600
+export const revalidate = false // refreshed only by dashboard saves (see lib/cms.ts)
 
 const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")

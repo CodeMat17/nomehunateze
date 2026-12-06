@@ -1,0 +1,45 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	// Cloudflare Workers config for the OpenNext build (see open-next.config.ts).
+	// The worker name must match the name of the Worker created in the Cloudflare dashboard.
+	"name": "nomeh",
+	"main": ".open-next/worker.js",
+	"compatibility_date": "2026-12-01",
+	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+	"assets": {
+		"directory": ".open-next/assets",
+		"binding": "ASSETS"
+	},
+	"observability": {
+		"enabled": true
+	},
+	"services": [
+		{
+			// Self-reference used by the cache; must match "name" above.
+			"binding": "WORKER_SELF_REFERENCE",
+			"service": "nomeh"
+		}
+	],
+	"r2_buckets": [
+		{
+			// Rendered pages, RSS, sitemap and OG images. Create this bucket in R2 before the first deploy.
+			"binding": "NEXT_INC_CACHE_R2_BUCKET",
+			"bucket_name": "nomeh-opennext-cache"
+		}
+	],
+	"durable_objects": {
+		"bindings": [
+			// Remembers which cache tags a dashboard save expired (updateTag / revalidatePath).
+			{ "name": "NEXT_TAG_CACHE_DO_SHARDED", "class_name": "DOShardedTagCache" },
+			// Rebuilds stale pages in the background.
+			{ "name": "NEXT_CACHE_DO_QUEUE", "class_name": "DOQueueHandler" }
+		]
+	},
+	"migrations": [
+		{
+			"tag": "v1",
+			"new_sqlite_classes": ["DOShardedTagCache", "DOQueueHandler"]
+		}
+	]
+	// No "images" binding: next/image uses the Cloudinary loader (lib/cloudinary-loader.ts).
+}

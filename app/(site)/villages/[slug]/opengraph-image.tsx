@@ -4,7 +4,7 @@ import { OG_CONTENT_TYPE, OG_SIZE, TONE_HEX, renderOgImage } from "@/lib/og"
 export const alt = "An ancestral village of Nomeh Unateze, Nkanu East, Enugu State"
 export const size = OG_SIZE
 export const contentType = OG_CONTENT_TYPE
-export const revalidate = 3600
+export const revalidate = false // refreshed only by dashboard saves (see lib/cms.ts)
 
 export async function generateStaticParams() {
   const villages = await getVillages()
