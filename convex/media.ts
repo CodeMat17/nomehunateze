@@ -5,6 +5,9 @@ import { logActivity, requireRole } from "./lib/authz"
 
 const FOLDER = "nomeh"
 
+/** A Cloudinary public ID inside the site's upload folder, e.g. "nomeh/abc123". */
+const isSiteAsset = (publicId: string) => publicId.startsWith(`${FOLDER}/`) && /^[\w\-/]+$/.test(publicId)
+
 function cloudinaryEnv() {
   const cloudName = process.env.CLOUDINARY_CLOUD_NAME
   const apiKey = process.env.CLOUDINARY_API_KEY
@@ -89,6 +92,11 @@ export const create = mutation({
     if (!env || !args.src.startsWith(`https://res.cloudinary.com/${env.cloudName}/`)) {
       throw new ConvexError({ code: "INVALID", message: "Only images uploaded to this site’s Cloudinary account can be added." })
     }
+    // Uploads are signed for the site folder; anything else could point at
+    // (and later delete) an unrelated asset in the Cloudinary account.
+    if (!isSiteAsset(args.publicId) || !args.src.includes(`/${args.publicId}`)) {
+      throw new ConvexError({ code: "INVALID", message: "Only images uploaded from this dashboard can be added." })
+    }
     const id = await ctx.db.insert("media", { ...args, uploadedBy: viewer.email })
     await logActivity(ctx, viewer, "uploaded", args.alt || args.publicId)
     return await ctx.db.get(id)
@@ -143,7 +151,7 @@ export const remove = action({
     const row = await ctx.runQuery(internal.media.getForDelete, { id })
     if (!row) return
     const env = cloudinaryEnv()
-    if (row.publicId && env) {
+    if (row.publicId && env && isSiteAsset(row.publicId)) {
       const timestamp = Math.floor(Date.now() / 1000)
       const params = { invalidate: "true", public_id: row.publicId, timestamp }
       const body = new URLSearchParams({

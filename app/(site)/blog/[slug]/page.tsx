@@ -10,6 +10,7 @@ import { Reveal, Stagger, StaggerItem } from "@/components/motion"
 import { RichText, richTextToPlain, type RichNode } from "@/components/rich-text"
 import { CmsImage } from "@/components/site/cms-image"
 import { PostCard } from "@/components/site/post-card"
+import { ShareButton } from "@/components/site/share-button"
 
 export async function generateStaticParams() {
   const posts = await getPosts()
@@ -52,6 +53,7 @@ export default async function BlogPostPage(props: PageProps<"/blog/[slug]">) {
   const doc = post.content as RichNode
   const words = richTextToPlain(doc).split(/\s+/).filter(Boolean).length
   const minutes = Math.max(1, Math.round(words / 220))
+  const shareUrl = `${SITE_URL}/blog/${post.slug}`
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -100,17 +102,20 @@ export default async function BlogPostPage(props: PageProps<"/blog/[slug]">) {
               {post.title}
             </h1>
             <p className="rise mt-8 max-w-3xl text-lg leading-relaxed text-nzu/80 [animation-delay:200ms] sm:text-xl">{post.excerpt}</p>
-            <p className="rise mt-10 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-nzu/15 pt-6 text-xs tracking-[0.18em] text-nzu/70 uppercase [animation-delay:280ms]">
-              <span className="text-gold">{post.author}</span>
-              {post.publishedAt && (
-                <>
-                  <span aria-hidden>·</span>
-                  <time dateTime={isoDate(post.publishedAt)}>{formatDate(post.publishedAt)}</time>
-                </>
-              )}
-              <span aria-hidden>·</span>
-              <span>{minutes} min read</span>
-            </p>
+            <div className="rise mt-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-4 border-t border-nzu/15 pt-6 [animation-delay:280ms]">
+              <p className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs tracking-[0.18em] text-nzu/70 uppercase">
+                <span className="text-gold">{post.author}</span>
+                {post.publishedAt && (
+                  <>
+                    <span aria-hidden>·</span>
+                    <time dateTime={isoDate(post.publishedAt)}>{formatDate(post.publishedAt)}</time>
+                  </>
+                )}
+                <span aria-hidden>·</span>
+                <span>{minutes} min read</span>
+              </p>
+              <ShareButton url={shareUrl} title={post.title} text={post.excerpt} tone="dark" />
+            </div>
           </Container>
         </header>
 
@@ -126,11 +131,11 @@ export default async function BlogPostPage(props: PageProps<"/blog/[slug]">) {
 
         <Container className="max-w-3xl py-20 sm:py-28">
           <RichText doc={doc} />
-          <div className="mt-20 flex items-center gap-4 border-t pt-8 text-sm text-muted-foreground">
+          <div className="mt-20 flex flex-wrap items-center gap-4 border-t pt-8 text-sm text-muted-foreground">
             <span className="grid size-12 place-items-center rounded-full bg-uli font-heading text-xl text-gold italic" aria-hidden>
               {post.author.charAt(0)}
             </span>
-            <p>
+            <p className="mr-auto">
               Written by <span className="font-semibold text-foreground">{post.author}</span>
               {post.updatedAt && post.publishedAt && post.updatedAt - post.publishedAt > 86_400_000 && (
                 <>
@@ -139,6 +144,7 @@ export default async function BlogPostPage(props: PageProps<"/blog/[slug]">) {
                 </>
               )}
             </p>
+            <ShareButton url={shareUrl} title={post.title} text={post.excerpt} label="Share this story" />
           </div>
         </Container>
       </article>

@@ -2,6 +2,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { nav } from "@/lib/site"
 import type { SiteSettings } from "@/convex/lib/validators"
+import { isWebUrl } from "@/convex/lib/url"
 
 type Village = { slug: string; order: number; name: string }
 
@@ -22,7 +23,8 @@ export function SiteFooter({
   villages: Village[]
   totalSubVillages: number
 }) {
-  const socials = Object.entries(settings.socials).filter(([, url]) => url)
+  // Only http(s) links are rendered, even if an unsafe one reached the database.
+  const socials = Object.entries(settings.socials).filter((entry): entry is [string, string] => !!entry[1] && isWebUrl(entry[1]))
   return (
     <footer className="relative mt-auto overflow-hidden bg-uli text-nzu">
       <div className="hairline h-px w-full" aria-hidden />

@@ -19,6 +19,7 @@ import type * as lib_email from "../lib/email.js";
 import type * as lib_photos from "../lib/photos.js";
 import type * as lib_seedPosts from "../lib/seedPosts.js";
 import type * as lib_slug from "../lib/slug.js";
+import type * as lib_url from "../lib/url.js";
 import type * as lib_validators from "../lib/validators.js";
 import type * as media from "../media.js";
 import type * as pages from "../pages.js";
@@ -47,6 +48,7 @@ declare const fullApi: ApiFromModules<{
   "lib/photos": typeof lib_photos;
   "lib/seedPosts": typeof lib_seedPosts;
   "lib/slug": typeof lib_slug;
+  "lib/url": typeof lib_url;
   "lib/validators": typeof lib_validators;
   media: typeof media;
   pages: typeof pages;

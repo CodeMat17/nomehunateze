@@ -25,9 +25,13 @@ export const PAGE_KEYWORDS: Record<string, string[]> = {
 
 const MAX_KEYWORDS = 24
 
-/** app/opengraph-image.jpg: a 1200×630 JPEG of about 75 KB. */
+/**
+ * app/opengraph-image.jpg: a 1200×630 JPEG of about 80 KB. The ?v= content
+ * hash (set in next.config.ts) changes whenever the file does, so crawlers
+ * and caches fetch the new image instead of a cached copy.
+ */
 const DEFAULT_OG_IMAGE = {
-  url: "/opengraph-image.jpg",
+  url: `/opengraph-image.jpg?v=${process.env.OG_IMAGE_VERSION}`,
   width: 1200,
   height: 630,
   type: "image/jpeg",

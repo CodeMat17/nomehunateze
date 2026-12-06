@@ -4,6 +4,9 @@ import { logActivity, requireRole } from "./lib/authz"
 import { uniqueSlug } from "./lib/slug"
 import { postFields } from "./lib/validators"
 
+/** Rich-text JSON size cap; well under Convex's 1 MiB document limit. */
+const MAX_CONTENT_CHARS = 600_000
+
 export const list = query({
   args: {},
   handler: async (ctx) => {
@@ -31,6 +34,13 @@ export const save = mutation({
     const viewer = await requireRole(ctx)
     const title = fields.title.trim()
     if (!title) throw new ConvexError({ code: "INVALID", message: "Give the post a title." })
+    const content = fields.content as { type?: unknown } | null
+    if (!content || typeof content !== "object" || content.type !== "doc") {
+      throw new ConvexError({ code: "INVALID", message: "The post body is not valid." })
+    }
+    if (JSON.stringify(content).length > MAX_CONTENT_CHARS) {
+      throw new ConvexError({ code: "INVALID", message: "This post is too long to save. Split it into two posts." })
+    }
     // The URL is always derived from the title and made unique with a numeric suffix.
     const others = (await ctx.db.query("posts").collect()).filter((p) => p._id !== id)
     const slug = uniqueSlug(title, others.map((p) => p.slug))
