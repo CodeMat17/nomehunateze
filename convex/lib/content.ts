@@ -811,15 +811,15 @@ export const SEED_VILLAGES = [
     image: img(photos.landAerial),
   },
   {
-    slug: "amukabi-ngeneamaodu",
+    slug: "amukabi-ngeneama-odudu",
     order: 4,
-    name: "Amukabi NgeneAmaodu",
+    name: "Amukabi Ngeneama Odudu",
     shortName: "Amukabi",
     epithet: "Fourth in Seniority",
     square: "Obodo Egbo",
     tone: "indigo" as const,
     summary:
-      "Amukabi NgeneAmaodu (also written Amukabi Ngeneama Odudu) is the fourth in seniority of the four ancestral villages of Nomeh Unateze, with eleven sub-villages whose people gather at Obodo Egbo.",
+      "Amukabi Ngeneama Odudu is the fourth in seniority of the four ancestral villages of Nomeh Unateze, with eleven sub-villages whose people gather at Obodo Egbo.",
     subVillages: [
       "Onu Afor",
       "Umu Igwe",

@@ -12,6 +12,7 @@ import type * as accounts from "../accounts.js";
 import type * as auth from "../auth.js";
 import type * as dashboard from "../dashboard.js";
 import type * as entries from "../entries.js";
+import type * as fixAmukabiName from "../fixAmukabiName.js";
 import type * as http from "../http.js";
 import type * as lib_authz from "../lib/authz.js";
 import type * as lib_content from "../lib/content.js";
@@ -41,6 +42,7 @@ declare const fullApi: ApiFromModules<{
   auth: typeof auth;
   dashboard: typeof dashboard;
   entries: typeof entries;
+  fixAmukabiName: typeof fixAmukabiName;
   http: typeof http;
   "lib/authz": typeof lib_authz;
   "lib/content": typeof lib_content;

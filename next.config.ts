@@ -60,6 +60,16 @@ const nextConfig: NextConfig = {
     deviceSizes: [480, 640, 828, 1080, 1280, 1600, 1920, 2560],
     imageSizes: [64, 128, 256, 384],
   },
+  async redirects() {
+    return [
+      // Old misspelled slug; also covers its opengraph-image route.
+      {
+        source: "/villages/amukabi-ngeneamaodu/:path*",
+        destination: "/villages/amukabi-ngeneama-odudu/:path*",
+        permanent: true,
+      },
+    ]
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

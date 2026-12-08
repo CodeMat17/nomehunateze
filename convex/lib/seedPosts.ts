@@ -41,7 +41,7 @@ export const seedPosts: SeedPost[] = [
           "content": [
             {
               "type": "text",
-              "text": "Afor Square holds a special place in the traditional life of Nomeh Unateze. It is the central communal ground where the four ancestral villages — Uhuafor Echichi Mkpuma Afor, Amigbo Alumangu, Ime-ama Mkpuma Ọnụ and Amukabi Ngene Ama Odudu — come together for important community meetings, traditional ceremonies and the coronation of an Igwe."
+              "text": "Afor Square holds a special place in the traditional life of Nomeh Unateze. It is the central communal ground where the four ancestral villages — Uhuafor Echichi Mkpuma Afor, Amigbo Alumangu, Ime-ama Mkpuma Ọnụ and Amukabi Ngeneama Odudu — come together for important community meetings, traditional ceremonies and the coronation of an Igwe."
             }
           ]
         },
@@ -102,7 +102,7 @@ export const seedPosts: SeedPost[] = [
           "content": [
             {
               "type": "text",
-              "text": "The speeches follow the established order of seniority, beginning with Uhuafor Echichi Mkpuma Afor, followed by Amigbo Alumangu, Ime-ama Mkpuma Ọnụ and Amukabi Ngene Ama Odudu."
+              "text": "The speeches follow the established order of seniority, beginning with Uhuafor Echichi Mkpuma Afor, followed by Amigbo Alumangu, Ime-ama Mkpuma Ọnụ and Amukabi Ngeneama Odudu."
             }
           ]
         },
@@ -201,7 +201,7 @@ export const seedPosts: SeedPost[] = [
           "content": [
             {
               "type": "text",
-              "text": "The ceremony begins with the sighting of the moon. Traditionally, the youths of Amukabi Ngene Ama Odudu are entrusted with this responsibility. The moon is usually sighted on Orie or Nkwọ market day, rather than Eke or Afọr."
+              "text": "The ceremony begins with the sighting of the moon. Traditionally, the youths of Amukabi Ngeneama Odudu are entrusted with this responsibility. The moon is usually sighted on Orie or Nkwọ market day, rather than Eke or Afọr."
             }
           ]
         },
@@ -294,7 +294,7 @@ export const seedPosts: SeedPost[] = [
                   "content": [
                     {
                       "type": "text",
-                      "text": "Youths of Ime-ama Mkpuma Ọnụ visit Amukabi Ngene Ama Odudu."
+                      "text": "Youths of Ime-ama Mkpuma Ọnụ visit Amukabi Ngeneama Odudu."
                     }
                   ]
                 }
@@ -308,7 +308,7 @@ export const seedPosts: SeedPost[] = [
                   "content": [
                     {
                       "type": "text",
-                      "text": "Youths of Amukabi Ngene Ama Odudu visit Amigbo Alumangu."
+                      "text": "Youths of Amukabi Ngeneama Odudu visit Amigbo Alumangu."
                     }
                   ]
                 }
@@ -508,7 +508,7 @@ export const seedPosts: SeedPost[] = [
           "content": [
             {
               "type": "text",
-              "text": "The youths of Ime-ama Mkpuma Ọnụ perform next, followed by those of Amukabi Ngene Ama Odudu, the youngest of the four ancestral villages in the traditional order described in this account."
+              "text": "The youths of Ime-ama Mkpuma Ọnụ perform next, followed by those of Amukabi Ngeneama Odudu, the youngest of the four ancestral villages in the traditional order described in this account."
             }
           ]
         },
