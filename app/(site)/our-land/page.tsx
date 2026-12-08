@@ -22,6 +22,10 @@ const PLACEMENT: Record<string, string> = {
   South: "bottom-0 left-1/2 -translate-x-1/2 text-center",
   East: "top-1/2 right-0 -translate-y-1/2 text-right",
   West: "top-1/2 left-0 -translate-y-1/2",
+  Northeast: "top-[4%] right-0 text-right",
+  Northwest: "top-[4%] left-0",
+  Southeast: "bottom-[4%] right-0 text-right",
+  Southwest: "bottom-[4%] left-0",
 }
 
 export default async function OurLandPage() {
@@ -65,10 +69,13 @@ export default async function OurLandPage() {
                 </div>
               </div>
               <ul aria-label="Neighbouring communities">
-                {borders.map((b) => (
-                  <li key={b._id} className={`absolute ${PLACEMENT[b.subtitle ?? ""] ?? "hidden"}`}>
-                    <span className="block text-[0.62rem] tracking-[0.3em] text-muted-foreground uppercase">{b.subtitle}</span>
-                    <span className="font-heading text-2xl font-light text-primary">{b.title}</span>
+                {/* Neighbours sharing a direction are shown together, e.g. "Oduma · Ogbaku". */}
+                {Object.entries(Object.groupBy(borders, (b) => b.subtitle ?? "")).map(([direction, group]) => (
+                  <li key={direction} className={`absolute ${PLACEMENT[direction] ?? "hidden"}`}>
+                    <span className="block text-[0.62rem] tracking-[0.3em] text-muted-foreground uppercase">{direction}</span>
+                    <span className="font-heading text-2xl font-light text-primary">
+                      {group?.map((b) => b.title).join(" · ")}
+                    </span>
                   </li>
                 ))}
               </ul>

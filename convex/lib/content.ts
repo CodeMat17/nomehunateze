@@ -213,7 +213,7 @@ export const PAGE_DEFS: Record<PageKey, PageDef> = {
           ta(
             "introP1",
             "First paragraph",
-            "Nomeh Unateze is an ancient Igbo community in Nkanu East Local Government Area of Enugu State, Nigeria. It lies in a predominantly level landscape and shares boundaries with Nenwe, Oduma, Mburubu and Ugbawka. Its geographical setting has historically supported settlement, farming and movement between neighbouring communities."
+            "Nomeh Unateze is an ancient Igbo community in Nkanu East Local Government Area of Enugu State, Nigeria. It lies in a predominantly level landscape and shares boundaries with five communities: Nenwe, Oduma, Ogbaku, Mburubu and Ugbawka. Its geographical setting has historically supported settlement, farming and movement between neighbouring communities."
           ),
           ta(
             "introP2",
@@ -307,7 +307,7 @@ export const PAGE_DEFS: Record<PageKey, PageDef> = {
       },
       seo(
         "Our Land — The Nvuna River and Natural Heritage of Nomeh",
-        "The land of Nomeh Unateze: the Nvuna River, streams, farmlands and level terrain of Nkanu East, bordered by Ugbawka, Mburubu, Oduma and Nenwe."
+        "The land of Nomeh Unateze: the Nvuna River, streams, farmlands and level terrain of Nkanu East, bordered by Nenwe, Oduma, Ogbaku, Mburubu and Ugbawka."
       ),
     ],
   },
@@ -440,7 +440,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   region: "Nkanu East · Enugu State · Nigeria",
   motto: "“Igwe bụ ike”",
   mottoMeaning: "Unity is strength.",
-  neighbours: ["Nenwe", "Oduma", "Mburubu", "Ugbawka"],
+  neighbours: ["Nenwe", "Oduma", "Ogbaku", "Mburubu", "Ugbawka"],
   socials: {},
   footerNote: "The digital memory, cultural archive and living story of our people.",
 }
@@ -515,7 +515,7 @@ export const COLLECTION_DEFS: Record<
     description: "Neighbouring communities by direction.",
     usedOn: "Our Land",
     fields: {
-      subtitle: { label: "Direction", options: ["North", "East", "South", "West"] },
+      subtitle: { label: "Direction", options: ["North", "Northeast", "East", "Southeast", "South", "Southwest", "West", "Northwest"] },
       title: { label: "Community" },
     },
   },
@@ -640,7 +640,7 @@ export const SEED_ENTRIES: Record<CollectionKey, SeedEntry[]> = {
     { title: "Landscape", text: "Predominantly level terrain" },
     { title: "Traditional occupation", text: "Agriculture" },
     { title: "Principal river", text: "Nvuna River" },
-    { title: "Neighbouring communities", text: "Nenwe, Oduma, Mburubu and Ugbawka" },
+    { title: "Neighbouring communities", text: "Nenwe, Oduma, Ogbaku, Mburubu and Ugbawka" },
     { title: "Ancestral villages", text: "Four" },
     { title: "Recognized sub-villages", text: "Thirty-seven" },
   ],
@@ -660,6 +660,7 @@ export const SEED_ENTRIES: Record<CollectionKey, SeedEntry[]> = {
     { subtitle: "North", title: "Ugbawka" },
     { subtitle: "East", title: "Mburubu" },
     { subtitle: "South", title: "Oduma" },
+    { subtitle: "South", title: "Ogbaku" },
     { subtitle: "West", title: "Nenwe" },
   ],
   faqs: [
