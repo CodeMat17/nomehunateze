@@ -660,7 +660,7 @@ export const SEED_ENTRIES: Record<CollectionKey, SeedEntry[]> = {
     { subtitle: "North", title: "Ugbawka" },
     { subtitle: "East", title: "Mburubu" },
     { subtitle: "South", title: "Oduma" },
-    { subtitle: "South", title: "Ogbaku" },
+    { subtitle: "Southwest", title: "Ogbaku" },
     { subtitle: "West", title: "Nenwe" },
   ],
   faqs: [
