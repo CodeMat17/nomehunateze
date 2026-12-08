@@ -12,6 +12,8 @@ import { Accent } from "@/components/site/accent"
 import { CmsImage } from "@/components/site/cms-image"
 import { FeatureIcon } from "@/components/site/feature-icon"
 import { PostCard } from "@/components/site/post-card"
+import { FaqItem } from "@/components/site/faq-item"
+import { getFaqs } from "@/lib/faq"
 
 export async function generateMetadata(): Promise<Metadata> {
   const c = await getPage("home")
@@ -25,7 +27,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Home() {
-  const [c, site, villages, facts, marketDays, culture, land, posts] = await Promise.all([
+  const [c, site, villages, facts, marketDays, culture, land, posts, faqs] = await Promise.all([
     getPage("home"),
     getSite(),
     getVillages(),
@@ -34,6 +36,7 @@ export default async function Home() {
     getCollection("culture"),
     getCollection("landFeatures"),
     getPosts(3),
+    getFaqs(),
   ])
   const vars = { subVillages: site.totalSubVillages, neighbours: site.settings.neighbours.join(", ") }
   const heroImage = image(c, "heroImage")
@@ -407,6 +410,27 @@ export default async function Home() {
                 </StaggerItem>
               ))}
             </Stagger>
+          </Container>
+        </section>
+      )}
+
+      {/* ---------- Questions ---------- */}
+      {faqs.length > 0 && (
+        <section aria-labelledby="faq-title" className={posts.length > 0 ? "pb-24 sm:pb-36" : "py-24 sm:py-36"}>
+          <Container className="grid gap-14 lg:grid-cols-12">
+            <div className="lg:col-span-4">
+              <SectionHeading index="08" id="faq-title" eyebrow="Questions & Answers" title="Nomeh, *answered*" />
+              <Reveal>
+                <Link href="/faq" className="group mt-10 inline-flex min-h-11 items-center gap-3 text-xs font-bold tracking-[0.22em] text-primary uppercase">
+                  All questions <span className="h-px w-10 bg-current transition-all duration-500 group-hover:w-16" aria-hidden />
+                </Link>
+              </Reveal>
+            </div>
+            <div className="border-t lg:col-span-8">
+              {faqs.slice(0, 5).map((f, i) => (
+                <FaqItem key={f.id} faq={f} open={i === 0} />
+              ))}
+            </div>
           </Container>
         </section>
       )}

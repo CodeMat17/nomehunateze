@@ -70,7 +70,7 @@ export function SiteFooter({
           <nav aria-label="Footer" className="lg:col-span-2">
             <p className="text-[0.68rem] font-semibold uppercase tracking-[0.3em] text-gold">Explore</p>
             <ul className="mt-5">
-              {nav.map((n) => (
+              {[...nav, { href: "/faq", label: "FAQs" }].map((n) => (
                 <li key={n.href}>
                   <Link href={n.href} className="inline-flex min-h-11 items-center text-sm text-nzu/85 transition-colors hover:text-gold">
                     {n.label}

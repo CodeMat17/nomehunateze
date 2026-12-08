@@ -64,7 +64,7 @@ const hero = (eyebrow: string, title: string, lead: string, image: CmsImage, pos
   ],
 })
 
-export const PAGE_KEYS = ["home", "our-story", "villages", "our-land", "our-culture", "blog"] as const
+export const PAGE_KEYS = ["home", "our-story", "villages", "our-land", "our-culture", "blog", "faq"] as const
 export type PageKey = (typeof PAGE_KEYS)[number]
 
 export const PAGE_DEFS: Record<PageKey, PageDef> = {
@@ -368,6 +368,43 @@ export const PAGE_DEFS: Record<PageKey, PageDef> = {
       ),
     ],
   },
+  faq: {
+    key: "faq",
+    label: "FAQs",
+    path: "/faq",
+    description: "Frequently asked questions about Nomeh.",
+    groups: [
+      hero(
+        "Questions & Answers",
+        "Frequently asked *questions*",
+        "Short, clear answers about Nomeh Unateze — where it is, its four ancestral villages and {subVillages} sub-villages, its history, land and culture.",
+        img(photos.kola),
+        "50% 45%"
+      ),
+      {
+        title: "Questions",
+        fields: [
+          t("faqEyebrow", "Eyebrow", "Ajụjụ — Questions", "Questions and answers are edited under Collections → FAQs."),
+          t("faqTitle", "Title", "What people ask about *Nomeh*"),
+        ],
+      },
+      {
+        title: "Closing note",
+        fields: [
+          t("askTitle", "Title", "Have a question we have not *answered*?"),
+          ta(
+            "askText",
+            "Text",
+            "Elders, historians and sons and daughters of Nomeh at home and abroad help keep this record accurate. If you have a question, a correction or a story to add, please get in touch."
+          ),
+        ],
+      },
+      seo(
+        "FAQs — Nomeh Unateze, Nkanu East, Enugu State",
+        "Answers to common questions about Nomeh Unateze: where it is, its four ancestral villages and 37 sub-villages, its origin at Ogugu-Eze, the Nvuna River and Igbo culture."
+      ),
+    ],
+  },
 }
 
 export function pageDefaults(key: PageKey): Record<string, PageValue> {
@@ -480,6 +517,20 @@ export const COLLECTION_DEFS: Record<
     fields: {
       subtitle: { label: "Direction", options: ["North", "East", "South", "West"] },
       title: { label: "Community" },
+    },
+  },
+  faqs: {
+    label: "FAQs",
+    description: "Questions and answers. Shown on the FAQ page (with FAQ structured data) and the first few on Home.",
+    usedOn: "FAQs, Home",
+    fields: {
+      subtitle: { label: "Topic", options: ["About Nomeh", "The villages", "History", "Land", "Culture"] },
+      title: { label: "Question", help: "Write it the way people would ask it, e.g. “Where is Nomeh Unateze?”" },
+      text: {
+        label: "Answer",
+        help: "Answer in the first sentence, then add detail. 40–80 words works best for search and AI answers. {subVillages}, {villages} and {neighbours} are replaced with the live values.",
+      },
+      meta: { label: "Related page", help: "Optional link for “Learn more”, e.g. /villages or /our-story" },
     },
   },
 }
@@ -610,6 +661,91 @@ export const SEED_ENTRIES: Record<CollectionKey, SeedEntry[]> = {
     { subtitle: "East", title: "Mburubu" },
     { subtitle: "South", title: "Oduma" },
     { subtitle: "West", title: "Nenwe" },
+  ],
+  faqs: [
+    {
+      subtitle: "About Nomeh",
+      title: "Where is Nomeh Unateze?",
+      text: "Nomeh Unateze is an Igbo community in Nkanu East Local Government Area of Enugu State, south-eastern Nigeria. It shares boundaries with {neighbours}, and lies in a predominantly level landscape watered by the Nvuna River.",
+      meta: "/our-land",
+    },
+    {
+      subtitle: "About Nomeh",
+      title: "What is Nomeh Unateze?",
+      text: "Nomeh Unateze, often called simply Nomeh, is an ancient Igbo community of four ancestral villages — Uhuafor, Amigbo, Ime-ama and Amukabi — and {subVillages} recognized sub-villages. Its people trace their origin to Ogugu-Eze in present-day Awgu, and its traditional occupation is agriculture.",
+      meta: "/our-story",
+    },
+    {
+      subtitle: "The villages",
+      title: "What are the four villages of Nomeh?",
+      text: "The four ancestral villages of Nomeh Unateze, in order of seniority, are {villages}. Each village has its own sub-villages and its own village square.",
+      meta: "/villages",
+    },
+    {
+      subtitle: "The villages",
+      title: "Which is the eldest village in Nomeh?",
+      text: "Uhuafor Echichi Mkpuma Afor is honoured as the eldest of the four ancestral villages of Nomeh Unateze. The full order of seniority is {villages}. The people of Uhuafor gather at Obodo Ishiogo, their village square.",
+      meta: "/villages/uhuafor-echichi-mkpuma-afor",
+    },
+    {
+      subtitle: "The villages",
+      title: "How many sub-villages does Nomeh have?",
+      text: "Nomeh Unateze has {subVillages} recognized sub-villages across its four ancestral villages: five in Uhuafor, seven in Amigbo, fourteen in Ime-ama — the most extensive — and eleven in Amukabi.",
+      meta: "/villages",
+    },
+    {
+      subtitle: "The villages",
+      title: "What are the village squares of Nomeh?",
+      text: "Each of the four ancestral villages of Nomeh Unateze has its own village square: Obodo Ishiogo for Uhuafor, Onu Anyi Amigbo for Amigbo, Onu Anyi Imeama for Ime-ama and Obodo Egbo for Amukabi.",
+      meta: "/villages",
+    },
+    {
+      subtitle: "History",
+      title: "Where did the people of Nomeh come from?",
+      text: "The people of Nomeh Unateze trace their ancestral origin to Ogugu-Eze, traditionally remembered as part of Ogwugwu in Agbaogugu, in present-day Awgu Local Government Area of Enugu State. Oral tradition remembers a migration through different places before settlement in what is now Nkanu East.",
+      meta: "/our-story",
+    },
+    {
+      subtitle: "History",
+      title: "Are Nomeh Unateze and Nara Unateze related?",
+      text: "Historical and academic writings connect both Nomeh Unateze and Nara Unateze with Ogugu-Eze, the ancestral homeland remembered in Nomeh’s oral tradition. The detailed genealogy is still being documented with elders, so this record does not force every detail into a single version.",
+      meta: "/our-story",
+    },
+    {
+      subtitle: "Land",
+      title: "What is the main river in Nomeh?",
+      text: "The Nvuna River is the principal river of Nomeh Unateze. It is a source of drinking water and irrigation and of deposits of building sand, and together with other streams it has shaped the life, work and settlement of the community.",
+      meta: "/our-land",
+    },
+    {
+      subtitle: "Land",
+      title: "What is the traditional occupation of Nomeh people?",
+      text: "Agriculture is the traditional occupation of Nomeh Unateze. The community’s predominantly level land supports farming through the year, and the rhythms of planting and harvest are woven into its festivals and communal life.",
+      meta: "/our-land",
+    },
+    {
+      subtitle: "Culture",
+      title: "What language is spoken in Nomeh?",
+      text: "The people of Nomeh Unateze speak Igbo. Nomeh belongs to the Nkanu area of Enugu State, and its proverbs, songs and local expressions are among the heritage the community is working to record and preserve.",
+      meta: "/our-culture",
+    },
+    {
+      subtitle: "Culture",
+      title: "What are the market days in Nomeh?",
+      text: "Nomeh Unateze keeps the four-day Igbo market week of Eke, Orie, Afọ and Nkwọ. Eke is the principal market day, drawing trade from Nomeh and beyond.",
+    },
+    {
+      subtitle: "Culture",
+      title: "What cultural traditions are important in Nomeh?",
+      text: "Nomeh Unateze shares in Igbo traditions such as the breaking of kola (oji) that opens every gathering, the ogene iron bell and udu clay drum in music, the ikenga figure of personal achievement, and mmanwu masquerades that appear at festivals and rites.",
+      meta: "/our-culture",
+    },
+    {
+      subtitle: "Culture",
+      title: "How is Nomeh’s heritage being preserved?",
+      text: "Nomeh Unateze is recording the oral histories of its elders, its traditional songs and dances and its local expressions and proverbs, and has digitized the structure of its villages and sub-villages. This website is the community’s digital archive of that work.",
+      meta: "/our-culture",
+    },
   ],
 }
 

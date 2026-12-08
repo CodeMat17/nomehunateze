@@ -39,8 +39,14 @@ async function importAll(ctx: MutationCtx) {
   if (!(await ctx.db.query("villages").first())) {
     for (const v of SEED_VILLAGES) await ctx.db.insert("villages", { ...v, updatedAt: now })
   }
-  if (!(await ctx.db.query("entries").first())) {
-    for (const collection of COLLECTIONS) {
+  // Per collection, so a collection added later (e.g. FAQs) can be imported
+  // into a database that already has content. Collections with items are kept.
+  for (const collection of COLLECTIONS) {
+    const existing = await ctx.db
+      .query("entries")
+      .withIndex("by_collection_order", (q) => q.eq("collection", collection))
+      .first()
+    if (!existing) {
       let order = 1
       for (const e of SEED_ENTRIES[collection]) {
         await ctx.db.insert("entries", { ...e, collection, order: order++, updatedAt: now })

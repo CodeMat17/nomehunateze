@@ -26,6 +26,7 @@ export const COLLECTIONS = [
   "marketDays",
   "preservation",
   "borders",
+  "faqs",
 ] as const
 export type CollectionKey = (typeof COLLECTIONS)[number]
 
@@ -36,7 +37,8 @@ export const collectionValidator = v.union(
   v.literal("facts"),
   v.literal("marketDays"),
   v.literal("preservation"),
-  v.literal("borders")
+  v.literal("borders"),
+  v.literal("faqs")
 )
 
 export const TONES = ["camwood", "ochre", "forest", "indigo", "gold"] as const

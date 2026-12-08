@@ -99,12 +99,14 @@ export const post = query({
 export const sitemap = query({
   args: {},
   handler: async (ctx) => {
-    const [villages, posts, pages] = await Promise.all([
+    const [villages, posts, pages, faqs] = await Promise.all([
       villagesOrdered(ctx),
       publishedPosts(ctx),
       ctx.db.query("pages").collect(),
+      entries(ctx, "faqs"),
     ])
     return {
+      faqsUpdatedAt: Math.max(0, ...faqs.map((f) => f.updatedAt)),
       villages: villages.map((v) => ({ slug: v.slug, updatedAt: v.updatedAt })),
       posts: posts.map((p) => ({ slug: p.slug, updatedAt: p.updatedAt })),
       pages: pages.map((p) => ({ key: p.key, updatedAt: p.updatedAt })),

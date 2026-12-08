@@ -11,6 +11,7 @@ const PAGES: { path: string; key: string; priority: number }[] = [
   { path: "/our-land", key: "our-land", priority: 0.8 },
   { path: "/our-culture", key: "our-culture", priority: 0.8 },
   { path: "/blog", key: "blog", priority: 0.8 },
+  { path: "/faq", key: "faq", priority: 0.8 },
 ]
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -19,7 +20,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...PAGES.map((p) => {
       const updated = data.pages.find((x) => x.key === p.key)?.updatedAt
-      const last = p.key === "blog" ? Math.max(updated ?? 0, latestPost) : updated
+      const last =
+        p.key === "blog"
+          ? Math.max(updated ?? 0, latestPost)
+          : p.key === "faq"
+            ? Math.max(updated ?? 0, data.faqsUpdatedAt ?? 0) || undefined
+            : updated
       return {
         url: `${SITE_URL}${p.path}`,
         ...(last ? { lastModified: new Date(last) } : {}),

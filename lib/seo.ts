@@ -21,6 +21,7 @@ export const PAGE_KEYWORDS: Record<string, string[]> = {
   "our-land": ["Nomeh land", "Nomeh boundaries", "Nvuna River", "Nenwe", "Oduma", "Mburubu", "Ugbawka", "Nkanu East map"],
   "our-culture": ["Nomeh culture", "Nkanu culture", "Igbo culture", "Igbo traditions", "Igbo market days", "Igbo festivals"],
   blog: ["Nomeh news", "Nomeh stories", "Nomeh Unateze journal", "Nkanu East news"],
+  faq: ["Nomeh FAQ", "where is Nomeh", "Nomeh villages list", "Nomeh origin", "Nomeh Unateze questions", "Nkanu East facts"],
 }
 
 const MAX_KEYWORDS = 24

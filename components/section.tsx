@@ -1,5 +1,7 @@
 import Link from "next/link"
 import { cn } from "@/lib/utils"
+import { SITE_URL } from "@/lib/site"
+import { jsonLdHtml } from "@/lib/structured-data"
 import type { CmsImage as CmsImageType } from "@/convex/lib/validators"
 import { Reveal } from "@/components/motion"
 import { EmergingPhoto } from "@/components/emerging-photo"
@@ -69,6 +71,21 @@ export function SectionHeading({
 
 export type Crumb = { href?: string; label: string }
 
+/** BreadcrumbList structured data. The last crumb (the current page) may omit its URL. */
+export function BreadcrumbJsonLd({ items }: { items: Crumb[] }) {
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((c, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: c.label,
+      ...(c.href ? { item: `${SITE_URL}${c.href === "/" ? "" : c.href}` } : {}),
+    })),
+  }
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(data) }} />
+}
+
 export function Breadcrumbs({ items }: { items: Crumb[] }) {
   return (
     <nav aria-label="Breadcrumb">
@@ -126,7 +143,12 @@ export function PageHero({
           image ? "min-h-160 pt-[38svh] lg:min-h-184" : "min-h-112 pt-36"
         )}
       >
-        {crumbs && <div className="rise mb-6">{<Breadcrumbs items={crumbs} />}</div>}
+        {crumbs && (
+          <div className="rise mb-6">
+            <Breadcrumbs items={crumbs} />
+            <BreadcrumbJsonLd items={crumbs} />
+          </div>
+        )}
         <div className="max-w-3xl">
           <p className="rise flex items-center gap-4 text-[0.68rem] font-semibold uppercase tracking-[0.42em] text-gold">
             <span aria-hidden className="h-px w-12 bg-linear-to-r from-transparent to-gold" />
