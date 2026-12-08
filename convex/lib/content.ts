@@ -683,6 +683,12 @@ export const SEED_ENTRIES: Record<CollectionKey, SeedEntry[]> = {
     },
     {
       subtitle: "The villages",
+      title: "Does Nomeh have two villages or four?",
+      text: "Four. Ancestrally, Nomeh Unateze has a four-village structure: Uhuafor, Amigbo, Ime-ama and Amukabi. Accounts that describe Nomeh as two villages are not correct and do not reflect the community’s ancestral structure. Together the four villages have {subVillages} recognized sub-villages.",
+      meta: "/villages",
+    },
+    {
+      subtitle: "The villages",
       title: "Which is the eldest village in Nomeh?",
       text: "Uhuafor Echichi Mkpuma Afor is honoured as the eldest of the four ancestral villages of Nomeh Unateze. The full order of seniority is {villages}. The people of Uhuafor gather at Obodo Ishiogo, their village square.",
       meta: "/villages/uhuafor-echichi-mkpuma-afor",
